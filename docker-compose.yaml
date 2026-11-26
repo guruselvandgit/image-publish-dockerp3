@@ -14,20 +14,19 @@ services:
     ports:
       - "5000:5000"
     environment:
-      MONGO_URI: "mongodb://mongo:27017/image-publisher"
+      MONGO_URL: "mongodb://mongodb:27017/image-publisher"
     volumes:
       - image-data:/app/uploads
     depends_on:
       mongodb:
-      conditions:
-        - service_healthy
+       condition:  service_healthy
   mongodb:
     image: mongo:7.0
     container_name: image-mongodb
     volumes:
       - mongo-data:/data/db
     healthcheck:
-      test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
       interval: 10s
       timeout: 5s
       retries: 5

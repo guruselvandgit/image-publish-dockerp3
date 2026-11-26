@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Publisher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Image Publisher</h1>
+        <p>Upload and share your favourite images</p>
+    </header>
+
+    <main>
+        <section class="upload-box">
+            <h2>Upload an Image</h2>
+
+            <form id="uploadForm">
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Enter image title"
+                    required
+                >
+
+                <input
+                    type="file"
+                    id="image"
+                    accept="image/jpeg,image/png,image/webp"
+                    required
+                >
+
+                <button type="submit">Upload Image</button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="gallery-section">
+            <h2>Published Images</h2>
+            <div id="gallery" class="gallery"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

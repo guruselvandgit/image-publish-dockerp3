@@ -1,0 +1,36 @@
+services:
+  frontend:
+    build: ./frontend
+    image: image-frontend:v1
+    container_name: image-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+  backend:
+    build: ./backend
+    image: image-backend:v1
+    container_name: image-backend
+    ports:
+      - "5000:5000"
+    environment:
+      MONGO_URI: "mongodb://mongo:27017/image-publisher"
+    volumes:
+      - image-data:/app/uploads
+    depends_on:
+      mongodb:
+      conditions:
+        - service_healthy
+  mongodb:
+    image: mongo:7.0
+    container_name: image-mongodb
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  image-data:
+  mongo-data:
